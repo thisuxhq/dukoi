@@ -4,6 +4,20 @@ All notable changes to Dukoi are listed here. The format follows [Keep a Changel
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-02
+
+### Added
+
+- Sign-in for the `mcp-server` template. Assistants connect with OAuth through the app's public URL (`dukoi expose`), so Claude.ai, the Claude app and Claude Code can use it, and only the assistants you approve can call your tools. To approve one, type the 6-digit code the app writes to its log (`dukoi logs mcp-server`). There's no password to set.
+
+### Changed
+
+- Assistants connect to the `mcp-server` template through its public URL, because they only sign in over https. Its Wi-Fi address no longer works for them, and its approval page says to run `dukoi expose` instead.
+
+### Fixed
+
+- The `mcp-server` template's home page shows an `https` URL when it's opened through a tunnel.
+
 ## [0.10.3] - 2026-11-28
 
 ### Changed
@@ -168,7 +182,8 @@ The first version. Get the phone app from [dukoi.com/download/dukoi.apk](https:/
 
 - DroidHost is now called Dukoi. The command is `dukoi`, the app ID is `com.thisux.dukoi` and the config folder is `~/.config/dukoi`. The CLI moves an old `~/.config/droidhost` folder over by itself. Phones with DroidHost installed need the new APK and a fresh pairing.
 
-[Unreleased]: https://github.com/thisuxhq/dukoi/compare/v0.10.3...main
+[Unreleased]: https://github.com/thisuxhq/dukoi/compare/v0.11.0...main
+[0.11.0]: https://github.com/thisuxhq/dukoi/compare/v0.10.3...v0.11.0
 [0.10.3]: https://github.com/thisuxhq/dukoi/compare/v0.10.2...v0.10.3
 [0.10.2]: https://github.com/thisuxhq/dukoi/compare/v0.10.1...v0.10.2
 [0.10.1]: https://github.com/thisuxhq/dukoi/compare/v0.10.0...v0.10.1
