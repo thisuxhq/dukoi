@@ -53,6 +53,8 @@ Phase 2 features start only after these gates are met.
 ## Phase 2: more to run
 
 - **Shipped early (0.6.0):** Redis (Valkey) and Postgres (PGlite) databases, made from the Templates page or `dukoi db create` (D-120, D-121)
+- **Shipped early (0.9.0):** Built-in HTTP request inspector and replay (`dukoi inspect`, `dukoi replay`, dashboard Requests tab) and zero-config private access (`dukoi expose --auth`) (D-124, D-125)
+- **Shipped early (0.10.0):** Local Dukoi MCP server (`dukoi mcp` and `dukoi mcp install`), so AI agents can inspect logs, replay requests, deploy and manage databases (D-126)
 
 - GitHub deploys on push, with preview URLs per branch
 - Python with pip, then Go and Rust binaries
@@ -60,7 +62,6 @@ Phase 2 features start only after these gates are met.
 - SQLite browser and Litestream backups to R2 or S3
 - An S3-compatible file storage API backed by phone storage
 - A remote builder for native npm modules
-- A Dukoi MCP server, so AI agents can deploy, restart and read logs
 - Local models through bundled llama.cpp with an OpenAI-compatible endpoint
 
 ## Phase 3: phone superpowers and fleets

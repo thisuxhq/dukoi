@@ -20,7 +20,7 @@ This doc explains how Dukoi keeps the phone and its apps safe, and what it does 
 | Attacker | Where they are | What stops them |
 | --- | --- | --- |
 | Internet visitor | Through the tunnel | The tunnel maps to app ports only. The admin API isn't reachable. |
-| Someone on the same Wi-Fi | LAN | The admin API needs a signed request from a paired key, over TLS. |
+| Someone on the same Wi-Fi | LAN | The admin API needs a signed Ed25519 request from a paired key with a timestamp and nonce (plain HTTP on the LAN in phase 1, see D-104). |
 | A stolen or copied laptop | Holds a device key | Remove that computer on the phone, and its key stops working at once. |
 | A buggy or hostile app | On the phone | Separate folders and environments. **This isn't strong isolation**, see the limits below. |
 

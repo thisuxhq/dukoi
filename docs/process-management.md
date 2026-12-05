@@ -2,7 +2,7 @@
 
 This doc explains how Dukoi starts apps, keeps them alive and protects the phone while it does.
 
-The process manager is Kotlin code inside the foreground service. Android protects that service, so the thing that restarts apps is the hardest thing for Android to kill. See [tech-stack.md](tech-stack.md#agent-and-process-manager-kotlin-in-the-same-service).
+The process manager runs inside the TypeScript agent on bundled Node, and a Kotlin foreground service supervises the agent itself (D-107). Android protects that foreground service, so if the agent is killed, Kotlin restarts it within about a second and the agent restores running apps. See [architecture.md](architecture.md).
 
 ---
 

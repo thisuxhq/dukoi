@@ -4,7 +4,7 @@ All notable changes to Dukoi are listed here. The format follows [Keep a Changel
 
 ## [Unreleased]
 
-## [0.12.0] - 2026-12-05
+## [0.13.0] - 2026-12-05
 
 ### Added
 
@@ -13,6 +13,20 @@ All notable changes to Dukoi are listed here. The format follows [Keep a Changel
 ### Fixed
 
 - Apps now see who opened a WebSocket. Dukoi's proxy sets `x-forwarded-for` to the real address on WebSocket upgrades, as it already did for other requests, and drops any value the client made up. Before, an app couldn't tell the phone itself from someone on the Wi-Fi pretending to be it. Update the phone app to get it.
+
+## [0.12.0] - 2026-12-05
+
+### Added
+
+- Private access controls on the phone app: turn private access on or off, copy the one-click sign-in link or access token, and rotate tokens directly from an app’s screen.
+- HTTP request inspector and replay on the phone app: switch between **Logs** and **Requests** in an app’s bottom sheet to view live requests, inspect redacted headers and bodies, replay a request, or clear the list (backed by local-only agent routes).
+- In-app APK update notice on Android: checks `dukoi.com/download/VERSION` quietly in the background (cached for 6 hours, plus manual check in Settings) and links to `dukoi.com/download/dukoi.apk` when a new release is out.
+- Hero **What’s new** pill on `dukoi.com` that opens a Night Terminal slide-over drawer showing recent releases, copyable commands, and a direct link to the changelog.
+
+### Changed
+
+- Updated the user guide on `dukoi.com/docs` to document `dukoi inspect`, `dukoi replay`, `dukoi expose --auth`, `dukoi env`, and the dashboard’s Requests tab and Private access controls.
+- Brought internal architecture and security docs (`docs/process-management.md`, `docs/security.md`, `docs/roadmap.md`) in line with shipped decisions (D-104, D-107, D-124, D-125, D-126).
 
 ## [0.11.0] - 2026-12-02
 
@@ -192,7 +206,8 @@ The first version. Get the phone app from [dukoi.com/download/dukoi.apk](https:/
 
 - DroidHost is now called Dukoi. The command is `dukoi`, the app ID is `com.thisux.dukoi` and the config folder is `~/.config/dukoi`. The CLI moves an old `~/.config/droidhost` folder over by itself. Phones with DroidHost installed need the new APK and a fresh pairing.
 
-[Unreleased]: https://github.com/thisuxhq/dukoi/compare/v0.12.0...main
+[Unreleased]: https://github.com/thisuxhq/dukoi/compare/v0.13.0...main
+[0.13.0]: https://github.com/thisuxhq/dukoi/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/thisuxhq/dukoi/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/thisuxhq/dukoi/compare/v0.10.3...v0.11.0
 [0.10.3]: https://github.com/thisuxhq/dukoi/compare/v0.10.2...v0.10.3

@@ -6,7 +6,7 @@ import Terminal from '#lib/components/docs/Terminal.svelte'
 
 <Header
   title="Logs"
-  lead="See what your apps print, live, from your terminal, the dashboard or the phone. Dukoi adds its own lines when it restarts something, so you know why."
+  lead="See what your apps print and every HTTP request they handle, live, from your terminal, the dashboard or the phone. Dukoi adds its own lines when it restarts something, so you know why."
 />
 
 <Section id="follow" title="Follow an app’s logs">
@@ -23,6 +23,40 @@ import Terminal from '#lib/components/docs/Terminal.svelte'
     <li><code>--lines 500</code> shows more history.</li>
     <li><code>--no-follow</code> prints and exits.</li>
     <li>Outside the app’s folder, name it: <code>dukoi logs hono-api</code>.</li>
+  </ul>
+</Section>
+
+<Section id="requests" title="Inspect and replay HTTP requests">
+  <Terminal
+    command="dukoi inspect"
+    output={`
+Watching hono-api (last 100 requests kept in memory; Ctrl+C to stop)
+r_042  09:33:02  GET   /notes         200  3ms   142 B
+r_043  09:33:14  POST  /hooks/stripe  500  18ms  84 B`}
+  />
+  <p>Every app keeps its last 100 HTTP requests in memory with zero disk writes and no code changes. Pass a request ID to read its headers and bodies, or replay it against the live app after you deploy a fix.</p>
+  <Terminal
+    command="dukoi inspect r_043"
+    output={`
+r_043  POST /hooks/stripe  500  18ms
+
+Request headers
+  content-type: application/json
+  stripe-signature: [redacted]
+
+Request body (118 B)
+  {"type":"invoice.paid"}`}
+  />
+  <Terminal
+    command="dukoi replay r_043"
+    output={`
+✓ Replayed r_043 as r_044  POST /hooks/stripe  200  4ms`}
+  />
+  <ul class="list">
+    <li>Sensitive headers like <code>authorization</code>, <code>cookie</code>, <code>*-signature</code>, <code>*-token</code> and <code>*-key</code> are redacted in output. The phone keeps the original headers in memory so replays work.</li>
+    <li>Request and response bodies are kept up to 64 KB each. Requests over 64 KB can’t be replayed.</li>
+    <li><code>--limit 50</code> limits history, <code>--no-follow</code> prints a table and exits, and <code>--clear</code> empties the buffer.</li>
+    <li>You can also inspect and replay requests in the dashboard’s <strong>Requests</strong> tab and on the phone.</li>
   </ul>
 </Section>
 
