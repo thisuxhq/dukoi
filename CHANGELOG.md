@@ -4,6 +4,12 @@ All notable changes to Dukoi are listed here. The format follows [Keep a Changel
 
 ## [Unreleased]
 
+## [0.12.1] - 2026-12-05
+
+### Fixed
+
+- Portaled the hero **What’s new** drawer onto `document.body` so the hero entrance animation’s transform/filter no longer traps `position: fixed` behind the headline and step cards, and restored spacing after the `$` prompt in drawer command snippets.
+
 ## [0.12.0] - 2026-12-05
 
 ### Added
@@ -196,7 +202,8 @@ The first version. Get the phone app from [dukoi.com/download/dukoi.apk](https:/
 
 - DroidHost is now called Dukoi. The command is `dukoi`, the app ID is `com.thisux.dukoi` and the config folder is `~/.config/dukoi`. The CLI moves an old `~/.config/droidhost` folder over by itself. Phones with DroidHost installed need the new APK and a fresh pairing.
 
-[Unreleased]: https://github.com/thisuxhq/dukoi/compare/v0.12.0...main
+[Unreleased]: https://github.com/thisuxhq/dukoi/compare/v0.12.1...main
+[0.12.1]: https://github.com/thisuxhq/dukoi/compare/v0.12.0...v0.12.1
 [0.12.0]: https://github.com/thisuxhq/dukoi/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/thisuxhq/dukoi/compare/v0.10.3...v0.11.0
 [0.10.3]: https://github.com/thisuxhq/dukoi/compare/v0.10.2...v0.10.3
