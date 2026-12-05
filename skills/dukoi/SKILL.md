@@ -161,12 +161,14 @@ Each one deploys with no edits. Start from the closest one and change its one fi
 | `static-site` | A one-page site | `index.html` |
 | `notes-api` | A JSON API with SQLite | `server.js` |
 | `file-drop` | Upload a file, get a link | `server.js` |
-| `mcp-server` | Tools an AI assistant can call, over HTTP at `/mcp` | `tools.js` |
+| `mcp-server` | Tools an AI assistant can call, over HTTP at `/mcp`, behind OAuth sign-in | `tools.js` |
 | `telegram-bot` | A bot that replies, with long polling | `bot.js` |
 | `webhook-inbox` | Shows every request to `/hook` as it arrives | `handle.js` |
 | `uptime-watch` | Checks sites every minute and sends push alerts | `sites.js` |
 | `cron-jobs` | Scheduled jobs with their last result | `jobs.js` |
 | `door-cam` | The phone's own camera: `/live`, `/snapshot.jpg`, motion alerts with a photo, timelapse. The user opens `http://localhost:<port>/camera` in Chrome on the phone | `settings.js` |
+
+`mcp-server` asks each assistant to sign in, and sign-in needs https. Run `dukoi expose mcp-server` first and connect the assistant to the public URL plus `/mcp`, never to the Wi-Fi address. The approval page wants a 6-digit code that the app writes to its log, so tell the user to run `dukoi logs mcp-server` and type the code themselves.
 
 `telegram-bot` needs `TELEGRAM_BOT_TOKEN`. When `init` isn't run in a terminal it skips the question, so ask the user to run `dukoi env set TELEGRAM_BOT_TOKEN=...` themselves, or pass the token they give you straight to it.
 
