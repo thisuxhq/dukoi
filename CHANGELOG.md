@@ -4,6 +4,12 @@ All notable changes to Dukoi are listed here. The format follows [Keep a Changel
 
 ## [Unreleased]
 
+## [0.12.2] - 2026-12-05
+
+### Changed
+
+- Refined the hero **What’s new** Night Terminal Drawer motion: switched from one-way keyframes to interruptible compositor transitions with a custom iOS-style drawer curve (`--ease-drawer`), faster exit than enter (`360ms` in / `240ms` out), non-uniform card stagger, blur-masked copy-state crossfades, touch swipe-to-dismiss with velocity threshold and rubber-band damping, scrollbar-shift compensation, and pointer-gated hover states.
+
 ## [0.12.1] - 2026-12-05
 
 ### Fixed
@@ -202,7 +208,8 @@ The first version. Get the phone app from [dukoi.com/download/dukoi.apk](https:/
 
 - DroidHost is now called Dukoi. The command is `dukoi`, the app ID is `com.thisux.dukoi` and the config folder is `~/.config/dukoi`. The CLI moves an old `~/.config/droidhost` folder over by itself. Phones with DroidHost installed need the new APK and a fresh pairing.
 
-[Unreleased]: https://github.com/thisuxhq/dukoi/compare/v0.12.1...main
+[Unreleased]: https://github.com/thisuxhq/dukoi/compare/v0.12.2...main
+[0.12.2]: https://github.com/thisuxhq/dukoi/compare/v0.12.1...v0.12.2
 [0.12.1]: https://github.com/thisuxhq/dukoi/compare/v0.12.0...v0.12.1
 [0.12.0]: https://github.com/thisuxhq/dukoi/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/thisuxhq/dukoi/compare/v0.10.3...v0.11.0
