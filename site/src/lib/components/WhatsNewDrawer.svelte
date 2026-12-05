@@ -90,6 +90,16 @@ async function copyCommand(cmd: string) {
   }, 1600)
 }
 
+/** Portal an overlay directly onto document.body so ancestor transforms/filters never trap position:fixed. */
+function portal(node: HTMLElement) {
+  document.body.appendChild(node)
+  return {
+    destroy() {
+      node.remove()
+    },
+  }
+}
+
 $effect(() => {
   if (!open) return
   const prev = document.body.style.overflow
@@ -120,6 +130,7 @@ $effect(() => {
 
 {#if open}
   <div
+    use:portal
     data-md-skip
     class="whats-new-backdrop fixed inset-0 z-50 flex justify-end bg-ink/20"
     role="presentation"
@@ -197,9 +208,9 @@ $effect(() => {
                 aria-label={isCopied ? `Copied ${cmd}` : `Copy ${cmd}`}
                 class="pressable-row flex w-full cursor-pointer items-center justify-between gap-2 rounded-[3px] bg-night px-2.5 py-2 text-left hover:bg-[#1c1b22]"
               >
-                <code class="min-w-0 truncate font-mono text-xs leading-4 text-log-text">
-                  <span class="text-log-time">$ </span>{cmd}
-                </code>
+                <code class="min-w-0 truncate font-mono text-xs leading-4 text-log-text"
+                  ><span class="text-log-time">$</span> {cmd}</code
+                >
                 <span class="grid shrink-0 place-items-center text-log-time">
                   {#if isCopied}
                     <Icon name="tick-02" class="size-3.5 text-tick" />
