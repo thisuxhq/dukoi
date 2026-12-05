@@ -442,6 +442,24 @@ html {
   }
 }
 
+/* Hero What's new night terminal drawer */
+@keyframes dukoi-drawer-in {
+  from {
+    transform: translateX(28px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+.whats-new-backdrop {
+  animation: dukoi-fade-only 180ms var(--ease-out) both;
+}
+.whats-new-panel {
+  animation: dukoi-drawer-in 240ms var(--ease-out) both;
+}
+
 /* Reduced motion: keep gentle opacity/color cues, remove movement and loops. */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -479,8 +497,12 @@ html {
   .nav-link:hover .github-icon,
   .nav-link:active,
   .popover-menu,
-  .release-rail[data-live="false"] {
+  .release-rail[data-live="false"],
+  .whats-new-pill:hover .whats-new-arrow {
     transform: none;
+  }
+  .whats-new-panel {
+    animation: dukoi-fade-only 150ms ease both;
   }
   .swap-item[data-active="true"],
   .swap-item[data-active="false"] {

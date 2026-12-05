@@ -69,3 +69,24 @@ test('the phone app reads apps and phone status on /local without signing', asyn
   // The signed twin still needs a paired computer.
   expect((await fetch(`${base}/apps`)).status).toBe(401)
 })
+
+test('the phone app can inspect, clear and manage request logs on /local without signing', async () => {
+  // Missing app returns 404 on /local request routes (not 401/404 endpoint-missing)
+  const list = await fetch(`${base}/local/apps/missing-app/requests`)
+  expect(list.status).toBe(404)
+  expect(((await list.json()) as { code: string }).code).toBe('NO_SUCH_APP')
+
+  const detail = await fetch(`${base}/local/apps/missing-app/requests/r_001`)
+  expect(detail.status).toBe(404)
+  expect(((await detail.json()) as { code: string }).code).toBe('NO_SUCH_APP')
+
+  const replay = await fetch(`${base}/local/apps/missing-app/requests/r_001/replay`, {
+    method: 'POST',
+  })
+  expect(replay.status).toBe(404)
+  expect(((await replay.json()) as { code: string }).code).toBe('NO_SUCH_APP')
+
+  const cleared = await fetch(`${base}/local/apps/missing-app/requests`, { method: 'DELETE' })
+  expect(cleared.status).toBe(404)
+  expect(((await cleared.json()) as { code: string }).code).toBe('NO_SUCH_APP')
+})

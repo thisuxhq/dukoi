@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.sp
 import com.thisux.dukoi.ChargeLimit
 import com.thisux.dukoi.DomainStatus
 import com.thisux.dukoi.PairedComputer
+import com.thisux.dukoi.UpdateInfo
 import com.thisux.dukoi.ui.theme.Canvas
 import com.thisux.dukoi.ui.theme.Card
 import com.thisux.dukoi.ui.theme.Crashed
@@ -39,6 +40,8 @@ fun SettingsScreen(
   computers: List<PairedComputer>,
   phoneName: String,
   address: String?,
+  appVersion: String,
+  update: UpdateInfo?,
   setupDone: Boolean,
   chargeLimit: ChargeLimit,
   cloudflare: DomainStatus?,
@@ -47,6 +50,8 @@ fun SettingsScreen(
   onRemove: (PairedComputer) -> Unit,
   onFinishSetup: () -> Unit,
   onBatteryCare: () -> Unit,
+  onUpdate: () -> Unit,
+  onCheckUpdate: () -> Unit,
   onDisconnectCloudflare: () -> Unit,
   onStopAll: () -> Unit,
 ) {
@@ -94,6 +99,17 @@ fun SettingsScreen(
                 style = Styles.Label,
               )
               Icon("arrow-right-01", 18.dp, com.thisux.dukoi.ui.theme.Muted)
+            }
+          }
+          InfoRow("Version", if (update != null) onUpdate else onCheckUpdate) {
+            if (update != null) {
+              Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Dot(Violet)
+                Text("Update to ${update.latest}", style = Styles.Label.copy(fontWeight = Styles.Button.fontWeight), color = Violet)
+                Icon("arrow-right-01", 18.dp, Violet)
+              }
+            } else {
+              Text(appVersion, style = Styles.Log.copy(fontSize = 13.sp, color = com.thisux.dukoi.ui.theme.Ink))
             }
           }
         }

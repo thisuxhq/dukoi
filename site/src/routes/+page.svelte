@@ -4,6 +4,7 @@ import ApkButton from '#lib/components/ApkButton.svelte'
 import CopyCommand from '#lib/components/CopyCommand.svelte'
 import Icon from '#lib/components/Icon.svelte'
 import WelcomeIllustration from '#lib/components/WelcomeIllustration.svelte'
+import WhatsNewDrawer from '#lib/components/WhatsNewDrawer.svelte'
 import { INSTALL } from '#lib/links.js'
 import { reveal } from '#lib/reveal.js'
 import { templates } from '#lib/templates.js'
@@ -120,14 +121,17 @@ const chip = 'grid size-12 place-items-center bg-white/70'
     <WelcomeIllustration class="size-[300px] max-w-none lg:size-[540px]" />
   </div>
   <div class="flex flex-col gap-5 lg:w-[700px] lg:shrink-0 lg:gap-7">
-    <h1 class="hero-enter font-display text-[44px] leading-[46px] font-medium tracking-[-0.04em] text-balance sm:text-5xl sm:leading-[50px] lg:text-[88px] lg:leading-[88px] lg:text-wrap" style="--delay: 0ms">
+    <div class="hero-enter" style="--delay: 0ms">
+      <WhatsNewDrawer />
+    </div>
+    <h1 class="hero-enter font-display text-[44px] leading-[46px] font-medium tracking-[-0.04em] text-balance sm:text-5xl sm:leading-[50px] lg:text-[88px] lg:leading-[88px] lg:text-wrap" style="--delay: 35ms">
       Turn your old phone into a server
     </h1>
-    <p class="hero-enter text-[17px] leading-[26px] text-muted lg:max-w-[560px] lg:text-[19px] lg:leading-[30px]" style="--delay: 65ms">
+    <p class="hero-enter text-[17px] leading-[26px] text-muted lg:max-w-[560px] lg:text-[19px] lg:leading-[30px]" style="--delay: 95ms">
       Host real apps on your spare Android phone and get a live link. No rooting, no Termux, no cloud bill.
     </p>
     <!-- As wide as the install line, with the two buttons splitting it -->
-    <div class="hero-enter flex flex-col gap-3 pt-1 sm:w-fit lg:gap-4 lg:pt-2" style="--delay: 130ms">
+    <div class="hero-enter flex flex-col gap-3 pt-1 sm:w-fit lg:gap-4 lg:pt-2" style="--delay: 155ms">
       <CopyCommand command={INSTALL} />
       <div class="grid gap-3 sm:grid-cols-2 lg:gap-4">
         <AgentPrompt />

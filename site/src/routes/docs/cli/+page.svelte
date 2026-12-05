@@ -35,7 +35,11 @@ const groups: { id: string; title: string; rows: [string, string][] }[] = [
       ],
       [
         'expose [app]',
-        'Give an app a public HTTPS URL. `--domain api.example.com` uses your domain, `--off` removes it.',
+        'Give an app a public HTTPS URL. `--domain api.example.com` uses your domain, `--auth` gates it with an access token, `--rotate` rotates the token, `--no-auth` removes the gate, `--off` removes the URL.',
+      ],
+      [
+        'env [list|set|unset]',
+        'Manage an app’s environment variables on the phone (`dukoi env set KEY=value`). Values never come back.',
       ],
     ],
   },
@@ -67,6 +71,14 @@ const groups: { id: string; title: string; rows: [string, string][] }[] = [
       [
         'logs [app]',
         'The last 100 lines, then live. `--lines 500` for more, `--no-follow` to print and exit.',
+      ],
+      [
+        'inspect [app] [id]',
+        'Stream live HTTP requests (last 100 in memory), or show headers and bodies for one ID like `r_043`. `--limit 50`, `--no-follow`, `--clear`.',
+      ],
+      [
+        'replay [app] <id>',
+        'Re-send a captured HTTP request (like `r_043`) to the live release and print the new response.',
       ],
       ['status', 'Phone health: memory, storage, load, uptime and address.'],
       ['dashboard', 'Open the web dashboard on this computer. `--no-open` skips the browser.'],

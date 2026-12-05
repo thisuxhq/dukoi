@@ -62,6 +62,7 @@ import com.thisux.dukoi.ui.Problem
 import com.thisux.dukoi.ui.SettingsScreen
 import com.thisux.dukoi.ui.TemplatesScreen
 import com.thisux.dukoi.ui.WelcomeScreen
+import com.thisux.dukoi.ui.openInTab
 import com.thisux.dukoi.ui.theme.Canvas
 import com.thisux.dukoi.ui.theme.DukoiTheme
 import kotlinx.coroutines.Dispatchers
@@ -124,11 +125,21 @@ private fun App() {
   var care by remember { mutableStateOf(Battery.care(context)) }
   var pending by remember { mutableStateOf(emptyList<PairingRequest>()) }
   var computers by remember { mutableStateOf(emptyList<PairedComputer>()) }
+  var update by remember { mutableStateOf<UpdateInfo?>(null) }
+  var updateDismissed by remember { mutableStateOf(false) }
+  val appVersion = remember { AppUpdate.currentVersion(context) }
   val firstSeen = remember { mutableStateMapOf<String, Long>() }
   var refresh by remember { mutableIntStateOf(0) }
   // Bumped whenever the app comes back to the front, e.g. from a settings screen.
   var resumed by remember { mutableIntStateOf(0) }
   LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { resumed++ }
+
+  // Check for a newer APK quietly in the background (cached for 6 hours).
+  LaunchedEffect(Unit) {
+    val found = withContext(Dispatchers.IO) { AppUpdate.check(context) }
+    update = found
+    updateDismissed = found != null && AppUpdate.isDismissed(context, found.latest)
+  }
 
   // Everything on screen is read from the agent every 1.5 s.
   LaunchedEffect(refresh) {
@@ -242,6 +253,7 @@ private fun App() {
       apps = apps,
       vitals = vitals,
       problem = problem(context, supervisor),
+      update = update?.takeIf { !updateDismissed },
       templates = templates,
       databases = databases,
       onFix = {
@@ -250,6 +262,11 @@ private fun App() {
         } else {
           requestBatteryLimitsOff(context)
         }
+      },
+      onUpdate = { openInTab(context, AppUpdate.APK_URL) },
+      onDismissUpdate = {
+        update?.let { AppUpdate.dismiss(context, it.latest) }
+        updateDismissed = true
       },
       onOpenApp = { screen = Screen.App(it) },
       onOpenDatabase = { screen = Screen.Database(it) },
@@ -307,9 +324,13 @@ private fun App() {
       BackHandler { screen = Screen.Home }
       val app = apps?.firstOrNull { it.name == s.name }
       var logs by remember(s.name) { mutableStateOf(emptyList<LogLine>()) }
+      var requests by remember(s.name) { mutableStateOf(emptyList<RequestSummary>()) }
       LaunchedEffect(s.name, refresh) {
         while (true) {
-          logs = withContext(Dispatchers.IO) { Phone.logs(s.name) }
+          withContext(Dispatchers.IO) {
+            logs = Phone.logs(s.name)
+            requests = Phone.requests(s.name)
+          }
           delay(1500)
         }
       }
@@ -317,7 +338,14 @@ private fun App() {
         // Removed from the computer while open.
         LaunchedEffect(apps) { if (apps != null) screen = Screen.Home }
       } else {
-        AppScreen(app, logs, onBack = { screen = Screen.Home }, onAction = { control(app.name, it) })
+        AppScreen(
+          app = app,
+          logs = logs,
+          requests = requests,
+          onBack = { screen = Screen.Home },
+          onAction = { control(app.name, it) },
+          onChanged = { refresh++ },
+        )
       }
     }
 
@@ -334,6 +362,8 @@ private fun App() {
         computers = computers,
         phoneName = AgentSupervisor.phoneName(),
         address = Phone.wifiIp(context),
+        appVersion = appVersion,
+        update = update,
         setupDone = Setup.done(context),
         chargeLimit = care.limit,
         cloudflare = cloudflare,
@@ -345,6 +375,17 @@ private fun App() {
         },
         onFinishSetup = { next(OnboardingStep.WELCOME) },
         onBatteryCare = { screen = Screen.BatteryCare },
+        onUpdate = { openInTab(context, AppUpdate.APK_URL) },
+        onCheckUpdate = {
+          toast.show("Checking for updates")
+          scope.launch {
+            val found = withContext(Dispatchers.IO) { AppUpdate.check(context, force = true) }
+            update = found
+            updateDismissed = false
+            if (found != null) toast.show("Dukoi ${found.latest} is available")
+            else toast.show("Dukoi $appVersion is up to date")
+          }
+        },
         onDisconnectCloudflare = { disconnecting = true },
         onStopAll = ::stopAll,
       )
