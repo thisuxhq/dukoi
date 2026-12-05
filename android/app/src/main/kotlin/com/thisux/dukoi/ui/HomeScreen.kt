@@ -26,12 +26,15 @@ import com.thisux.dukoi.AppInfo
 import com.thisux.dukoi.AppState
 import com.thisux.dukoi.DatabaseInfo
 import com.thisux.dukoi.TemplateInfo
+import com.thisux.dukoi.UpdateInfo
 import com.thisux.dukoi.Vitals
 import com.thisux.dukoi.ui.theme.Canvas
 import com.thisux.dukoi.ui.theme.Card
 import com.thisux.dukoi.ui.theme.Dashed
 import com.thisux.dukoi.ui.theme.DeepRed
 import com.thisux.dukoi.ui.theme.Ink
+import com.thisux.dukoi.ui.theme.Lavender
+import com.thisux.dukoi.ui.theme.Muted
 import com.thisux.dukoi.ui.theme.SoftRed
 import com.thisux.dukoi.ui.theme.Styles
 import com.thisux.dukoi.ui.theme.Violet
@@ -44,9 +47,12 @@ fun HomeScreen(
   apps: List<AppInfo>?,
   vitals: Vitals,
   problem: Problem?,
+  update: UpdateInfo? = null,
   templates: List<TemplateInfo>,
   databases: List<DatabaseInfo>,
   onFix: () -> Unit,
+  onUpdate: () -> Unit = {},
+  onDismissUpdate: () -> Unit = {},
   onDeployed: (AppInfo) -> Unit,
   onOpenApp: (String) -> Unit,
   onOpenDatabase: (String) -> Unit,
@@ -67,6 +73,10 @@ fun HomeScreen(
           SettingsButton(Modifier.padding(top = 4.dp), onSettings)
         }
         Spacer(Modifier.height(28.dp))
+        if (problem == null && update != null) {
+          UpdateBanner(update, onUpdate = onUpdate, onDismiss = onDismissUpdate)
+          Spacer(Modifier.height(16.dp))
+        }
         when {
           problem != null -> ProblemBox(problem, onFix)
           apps == null -> {}
@@ -114,9 +124,16 @@ private fun AppRow(app: AppInfo, onClick: () -> Unit) {
     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
       Text(app.name, style = Styles.CardTitle, maxLines = 1, overflow = TextOverflow.Ellipsis)
       if (app.publicUrl != null) {
-        Text("Public link", style = Styles.Label, color = Violet)
+        Text(if (app.auth) "Public link · Private" else "Public link", style = Styles.Label, color = Violet)
       } else {
-        Text(if (app.state == AppState.RUNNING) "Wi-Fi only" else "No link", style = Styles.Small)
+        Text(
+          when {
+            app.state != AppState.RUNNING -> "No link"
+            app.auth -> "Wi-Fi only · Private"
+            else -> "Wi-Fi only"
+          },
+          style = Styles.Small,
+        )
       }
     }
     Spacer(Modifier.width(12.dp))
@@ -133,6 +150,33 @@ private fun EmptyBox() {
     Text("Deploy from your computer", style = Styles.CardTitle.copy(lineHeight = 26.sp))
     Spacer(Modifier.height(24.dp))
     CommandBox("dukoi deploy", compact = true)
+  }
+}
+
+@Composable
+private fun UpdateBanner(update: UpdateInfo, onUpdate: () -> Unit, onDismiss: () -> Unit) {
+  Row(
+    Modifier.fillMaxWidth().background(Lavender).padding(horizontal = 16.dp, vertical = 14.dp),
+    verticalAlignment = Alignment.CenterVertically,
+  ) {
+    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+      Text("Dukoi ${update.latest} is out", style = Styles.Body.copy(fontWeight = Styles.Button.fontWeight), color = Ink)
+      Text("Tap Update to download the new APK.", style = Styles.Small)
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+      Text(
+        "Update",
+        style = Styles.Label.copy(fontSize = 14.sp, fontWeight = Styles.Button.fontWeight),
+        color = Violet,
+        modifier = Modifier.tap(onUpdate).padding(vertical = 6.dp),
+      )
+      Text(
+        "Later",
+        style = Styles.Label.copy(fontSize = 14.sp),
+        color = Muted,
+        modifier = Modifier.tap(onDismiss).padding(vertical = 6.dp),
+      )
+    }
   }
 }
 

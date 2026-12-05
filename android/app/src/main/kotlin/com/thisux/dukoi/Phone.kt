@@ -36,6 +36,8 @@ data class AppInfo(
   val publicUrl: String?,
   /** Set when the public URL is on a custom domain (it never changes). */
   val domain: String?,
+  /** True when proxy-level private access (`dukoi expose --auth`) is enabled. */
+  val auth: Boolean = false,
   /** The template it started from on this phone, like "notes-api", else null. */
   val template: String? = null,
 )
@@ -89,6 +91,35 @@ data class AppDomain(val app: String, val hostname: String)
 /** What an action returned: the new public URL, or the agent's own words if it failed. */
 data class Outcome(val publicUrl: String?, val error: String?, val code: String?)
 
+/** Proxy-level private access state for an app. */
+data class AppAuth(val auth: Boolean, val token: String?, val error: String? = null)
+
+/** One captured HTTP request summary from the app's stable-port proxy. */
+data class RequestSummary(
+  val id: String,
+  val time: String,
+  val method: String,
+  val path: String,
+  val status: Int,
+  val durationMs: Int,
+  val reqBytes: Int,
+  val resBytes: Int,
+  val replayedFrom: String?,
+)
+
+/** Full captured HTTP request detail (redacted headers + capped bodies). */
+data class RequestDetail(
+  val summary: RequestSummary,
+  val reqHeaders: List<Pair<String, String>>,
+  val reqBody: String?,
+  val reqTruncated: Boolean,
+  val reqBinary: Boolean,
+  val resHeaders: List<Pair<String, String>>,
+  val resBody: String?,
+  val resTruncated: Boolean,
+  val resBinary: Boolean,
+)
+
 data class Vitals(val cpuPercent: Int?, val memoryPercent: Int?, val temperatureC: Int?)
 
 enum class LogKind { OUT, ERR, NOTE }
@@ -106,6 +137,46 @@ object Phone {
       ?.optJSONArray("lines")
       ?.let { arr -> (0 until arr.length()).mapNotNull { parseLog(arr.getString(it)) } }
       .orEmpty()
+
+  // ── Requests & Private access ─────────────────────────────────────────────
+
+  fun requests(name: String, limit: Int = 100): List<RequestSummary> =
+    AgentClient.get("/local/apps/${enc(name)}/requests?limit=$limit")
+      ?.optJSONArray("requests")
+      ?.objects()
+      ?.map(::parseRequestSummary)
+      .orEmpty()
+
+  fun requestDetail(name: String, id: String): RequestDetail? =
+    AgentClient.get("/local/apps/${enc(name)}/requests/${enc(id)}")
+      ?.takeIf { it.has("id") }
+      ?.let(::parseRequestDetail)
+
+  fun replayRequest(name: String, id: String): Pair<RequestDetail?, String?> {
+    val reply = AgentClient.post("/local/apps/${enc(name)}/requests/${enc(id)}/replay", timeoutMs = 35_000)
+      ?: return null to UNREACHABLE
+    reply.optJSONObject("request")?.let { return parseRequestDetail(it) to null }
+    return null to reply.optString("message", "Couldn’t replay that request.")
+  }
+
+  fun clearRequests(name: String): String? {
+    val reply = AgentClient.delete("/local/apps/${enc(name)}/requests") ?: return UNREACHABLE
+    return if (reply.optBoolean("cleared")) null else reply.optString("message", "Something went wrong.")
+  }
+
+  fun authStatus(name: String): AppAuth = parseAuth(AgentClient.get("/local/apps/${enc(name)}/auth"))
+
+  fun enableAuth(name: String, rotate: Boolean = false): AppAuth =
+    parseAuth(AgentClient.post("/local/apps/${enc(name)}/auth", JSONObject().put("rotate", rotate)))
+
+  fun disableAuth(name: String): AppAuth =
+    parseAuth(AgentClient.delete("/local/apps/${enc(name)}/auth"))
+
+  private fun parseAuth(reply: JSONObject?): AppAuth = when {
+    reply == null -> AppAuth(false, null, UNREACHABLE)
+    reply.has("auth") -> AppAuth(reply.optBoolean("auth"), reply.optStringOrNull("token"))
+    else -> AppAuth(false, null, reply.optString("message", "Something went wrong."))
+  }
 
   /** Runs start, stop, restart or rollback. Null on success, otherwise the agent's message. */
   fun control(name: String, action: String): String? {
@@ -276,8 +347,43 @@ object Phone {
     localUrl = o.optString("localUrl"),
     publicUrl = o.optStringOrNull("publicUrl"),
     domain = o.optStringOrNull("domain"),
+    auth = o.optBoolean("auth"),
     template = o.optStringOrNull("template"),
   )
+
+  private fun parseRequestSummary(o: JSONObject): RequestSummary {
+    val at = o.optString("at")
+    val time = runCatching { clock.format(Instant.parse(at)) }.getOrDefault("")
+    return RequestSummary(
+      id = o.optString("id"),
+      time = time,
+      method = o.optString("method"),
+      path = o.optString("path"),
+      status = o.optInt("status"),
+      durationMs = o.optInt("durationMs"),
+      reqBytes = o.optInt("reqBytes"),
+      resBytes = o.optInt("resBytes"),
+      replayedFrom = o.optStringOrNull("replayedFrom"),
+    )
+  }
+
+  private fun parseRequestDetail(o: JSONObject) = RequestDetail(
+    summary = parseRequestSummary(o),
+    reqHeaders = parseHeaders(o.optJSONObject("reqHeaders")),
+    reqBody = o.optStringOrNull("reqBody"),
+    reqTruncated = o.optBoolean("reqTruncated"),
+    reqBinary = o.optBoolean("reqBinary"),
+    resHeaders = parseHeaders(o.optJSONObject("resHeaders")),
+    resBody = o.optStringOrNull("resBody"),
+    resTruncated = o.optBoolean("resTruncated"),
+    resBinary = o.optBoolean("resBinary"),
+  )
+
+  private fun parseHeaders(obj: JSONObject?): List<Pair<String, String>> {
+    obj ?: return emptyList()
+    val keys = obj.keys().asSequence().toList().sorted()
+    return keys.map { it to obj.optString(it) }
+  }
 
   private val clock = DateTimeFormatter.ofPattern("HH:mm:ss").withZone(ZoneId.systemDefault())
 

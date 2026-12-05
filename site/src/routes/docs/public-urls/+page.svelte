@@ -41,9 +41,30 @@ Asking Cloudflare for a public URL…
   <p>Quick links are good for demos, testing and webhooks you can update. The URL stays the same if the Dukoi agent restarts. It changes if the tunnel itself restarts, for example after the phone reboots, and <code>dukoi ps</code> always shows the current one.</p>
 </Section>
 
+<Section id="private-access" title="Protect a public link">
+  <Terminal
+    command="dukoi expose --auth"
+    output={`
+Asking Cloudflare for a public URL…
+✓ hono-api is public (private access on)
+
+  Public   https://shy-river-42.trycloudflare.com
+  Sign in  https://shy-river-42.trycloudflare.com/_dukoi/auth?token=dk_...
+  Token    dk_...`}
+  />
+  <p>A public URL is open to anyone who has the link. Add <code>--auth</code> to gate HTTP and WebSocket traffic in Dukoi’s proxy with no changes to your app. It works with quick links and custom domains (<code>dukoi expose --domain notes.example.com --auth</code>).</p>
+  <ul class="list">
+    <li><strong>In a browser:</strong> open the one-click sign-in link, or paste the token into the built-in sign-in page. Dukoi sets a signed 7-day cookie.</li>
+    <li><strong>From scripts or APIs:</strong> pass <code>Authorization: Bearer &lt;token&gt;</code> or <code>X-Dukoi-Token: &lt;token&gt;</code>. Dukoi strips its own headers before forwarding to your app.</li>
+    <li><code>dukoi expose --rotate</code> generates a new token and signs out every browser session.</li>
+    <li><code>dukoi expose --no-auth</code> turns private access off while keeping the public URL live.</li>
+    <li>You can also turn private access on, copy the sign-in link or token, and rotate it in the dashboard or on the phone.</li>
+  </ul>
+</Section>
+
 <Section id="off" title="Turn it off">
   <Terminal command="dukoi expose --off" />
-  <p>The app goes back to Wi-Fi only. You can also change it on the phone: open the app and tap the edit icon next to its public link.</p>
+  <p>The app goes back to Wi-Fi only (and private access turns off). You can also change it on the phone: open the app and tap the edit icon next to its public link.</p>
 </Section>
 
 <Note title="Want a URL that never changes?" icon="globe-02">

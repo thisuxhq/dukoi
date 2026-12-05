@@ -73,7 +73,7 @@ export function observeRoutes(agent: Agent): void {
     return { requests: log.list(limit) }
   })
 
-  r.on('GET', '/apps/:name/requests/:id', 'paired', async (ctx) => {
+  const requestDetail = async (ctx: { params: Record<string, string> }) => {
     const name = ctx.params.name ?? ''
     const id = ctx.params.id ?? ''
     const log = await agent.apps.requestLog(name)
@@ -87,18 +87,27 @@ export function observeRoutes(agent: Agent): void {
       )
     }
     return detail
-  })
+  }
 
-  r.on('POST', '/apps/:name/requests/:id/replay', 'paired', async (ctx) => {
+  const replayRequest = async (ctx: { params: Record<string, string> }) => {
     const request = await agent.apps.replayRequest(ctx.params.name ?? '', ctx.params.id ?? '')
     return { request } satisfies ReplayResult
-  })
+  }
 
-  r.on('DELETE', '/apps/:name/requests', 'paired', async (ctx) => {
+  const clearRequests = async (ctx: { params: Record<string, string> }) => {
     const log = await agent.apps.requestLog(ctx.params.name ?? '')
     log.clear()
     return { cleared: true }
-  })
+  }
+
+  r.on('GET', '/apps/:name/requests/:id', 'paired', requestDetail)
+  r.on('GET', '/local/apps/:name/requests/:id', 'local', requestDetail)
+
+  r.on('POST', '/apps/:name/requests/:id/replay', 'paired', replayRequest)
+  r.on('POST', '/local/apps/:name/requests/:id/replay', 'local', replayRequest)
+
+  r.on('DELETE', '/apps/:name/requests', 'paired', clearRequests)
+  r.on('DELETE', '/local/apps/:name/requests', 'local', clearRequests)
 
   const status = async (): Promise<PhoneStatus> => {
     const info = agent.info()
