@@ -77,6 +77,7 @@
 :root {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 html {
@@ -442,22 +443,68 @@ html {
   }
 }
 
-/* Hero What's new night terminal drawer */
-@keyframes dukoi-drawer-in {
-  from {
-    transform: translateX(28px);
-    opacity: 0;
-  }
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
+/* Hero What's new night terminal drawer — interruptible compositor transitions, asymmetric enter/exit. */
 .whats-new-backdrop {
-  animation: dukoi-fade-only 180ms var(--ease-out) both;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 220ms var(--ease-out),
+    visibility 0ms linear 240ms;
 }
+.whats-new-backdrop[data-state="open"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 280ms var(--ease-out),
+    visibility 0ms linear 0ms;
+}
+
 .whats-new-panel {
-  animation: dukoi-drawer-in 240ms var(--ease-out) both;
+  transform: translateX(100%);
+  will-change: transform;
+  transition: transform 240ms var(--ease-out);
+}
+.whats-new-backdrop[data-state="open"] .whats-new-panel {
+  transform: translateX(0);
+  transition: transform 360ms var(--ease-drawer);
+}
+.whats-new-panel[data-dragging="true"] {
+  transition: none;
+}
+
+/* Non-uniform decorative stagger on ship cards (never blocks clicks). */
+.whats-new-card {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 160ms var(--ease-out),
+    transform 180ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+.whats-new-backdrop[data-state="open"] .whats-new-card {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 260ms var(--ease-out) var(--stagger, 0ms),
+    transform 280ms var(--ease-out) var(--stagger, 0ms),
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.whats-new-arrow {
+  transition: transform 160ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .whats-new-pill:hover .whats-new-arrow {
+    transform: translateX(2px);
+  }
+  .whats-new-card:hover {
+    background-color: #292831;
+  }
 }
 
 /* Reduced motion: keep gentle opacity/color cues, remove movement and loops. */
@@ -498,11 +545,21 @@ html {
   .nav-link:active,
   .popover-menu,
   .release-rail[data-live="false"],
-  .whats-new-pill:hover .whats-new-arrow {
+  .whats-new-pill:hover .whats-new-arrow,
+  .whats-new-panel,
+  .whats-new-card {
     transform: none;
   }
   .whats-new-panel {
-    animation: dukoi-fade-only 150ms ease both;
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+  .whats-new-backdrop[data-state="open"] .whats-new-panel {
+    opacity: 1;
+    transition: opacity 160ms ease;
+  }
+  .whats-new-backdrop[data-state="open"] .whats-new-card {
+    transition: opacity 140ms ease;
   }
   .swap-item[data-active="true"],
   .swap-item[data-active="false"] {
