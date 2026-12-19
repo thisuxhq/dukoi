@@ -15,6 +15,7 @@ const looks: Record<string, Look> = {
   'notes-api': { icon: 'api', tile: '#EDE7FB', tint: '#7B3FF2' },
   'file-drop': { icon: 'folder-01', tile: '#FCE6D8', tint: '#E0662A' },
   'mcp-server': { icon: 'mcp-server', tile: '#FBE3EA', tint: '#D2416E' },
+  'whatsapp-mcp': { icon: 'whatsapp', tile: '#DDF2E5', tint: '#18A957' },
   'telegram-bot': { icon: 'telegram', tile: '#E0ECFB', tint: '#2F6FD6' },
   'webhook-inbox': { icon: 'webhook', tile: '#DCF1EF', tint: '#0F7F75' },
   'uptime-watch': { icon: 'activity-03', tile: '#FBEFD2', tint: '#A86A0C' },

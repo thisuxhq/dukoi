@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WhatsApp MCP</title>
+    <style>
+      body { margin: 0; background: #f1f0f4; color: #16161a; font: 17px/1.5 ui-rounded, 'SF Pro Rounded', system-ui, sans-serif; }
+      main { display: grid; place-content: center; justify-items: center; min-height: 100dvh; box-sizing: border-box; padding: 48px 24px; text-align: center; }
+      h1 { margin: 0 0 8px; font-size: 36px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+      p { margin: 0; max-width: 400px; color: #6e6d78; text-wrap: pretty; }
+      #qr { width: min(300px, 76vw); aspect-ratio: 1; margin-top: 32px; padding: 12px; background: #fff; border-radius: 24px; }
+      #qr svg { display: block; width: 100%; height: 100%; }
+      #qr:empty { background: #e7e5ec; }
+      .command { display: flex; align-items: center; gap: 12px; max-width: min(560px, calc(100vw - 48px)); box-sizing: border-box; margin-top: 28px; padding: 6px 6px 6px 18px; background: #16161a; color: #fff; border-radius: 16px; text-align: left; }
+      .command code { font: 14px/1.5 ui-monospace, 'SF Mono', Menlo, monospace; overflow-wrap: anywhere; }
+      .command button { flex-shrink: 0; min-width: 76px; height: 40px; border: 0; border-radius: 11px; background: #2a2a31; color: #fff; font: 500 15px ui-rounded, 'SF Pro Rounded', system-ui, sans-serif; cursor: pointer; }
+      .command[hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 id="title" aria-live="polite">Getting a code</h1>
+      <p id="detail">This takes a few seconds.</p>
+      <div id="qr" role="img" aria-label="QR code to link WhatsApp" hidden></div>
+      <div id="command" class="command" hidden>
+        <code></code>
+        <button type="button">Copy</button>
+      </div>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id)
+      const command = $('command').querySelector('code')
+      const copy = $('command').querySelector('button')
+      // Clipboard access needs https, so on Wi-Fi select the command instead.
+      copy.hidden = !navigator.clipboard
+      copy.onclick = () => navigator.clipboard.writeText(command.textContent).then(() => {
+        copy.textContent = 'Copied'
+        setTimeout(() => (copy.textContent = 'Copy'), 2000)
+      })
+
+      // One step at a time: link WhatsApp, get a public URL, connect the assistant.
+      function step(s) {
+        if (!s.linked && s.public)
+          return { title: 'Link WhatsApp first', detail: "Open this app's Wi-Fi address to see the code. It isn't shown on a public URL." }
+        if (!s.linked)
+          return s.qr
+            ? { title: 'Link your WhatsApp', detail: 'On the phone with WhatsApp, open Settings, then Linked devices, then Link a device. Scan this code.', qr: s.qr }
+            : { title: 'Getting a code', detail: 'This takes a few seconds.', qr: '' }
+        if (!s.public)
+          return { title: 'WhatsApp is linked', detail: 'Next, run this on your computer and open the public URL it prints.', command: `dukoi expose ${s.name}` }
+        return { title: 'Connect your assistant', detail: 'For Claude Code, run this. For Claude.ai or another assistant, add a connector with the URL at the end.', command: `claude mcp add --transport http whatsapp ${location.origin}/mcp` }
+      }
+
+      let shown = ''
+      function render(next) {
+        const key = JSON.stringify(next)
+        if (key === shown) return
+        shown = key
+        $('title').textContent = next.title
+        $('detail').textContent = next.detail
+        $('qr').hidden = next.qr === undefined
+        $('qr').innerHTML = next.qr ?? ''
+        $('command').hidden = !next.command
+        command.textContent = next.command ?? ''
+      }
+
+      async function refresh() {
+        const res = await fetch('/status').catch(() => null)
+        if (res?.ok) render(step(await res.json()))
+        else render({ title: "The app isn't answering", detail: 'This page tries again by itself. If it stays like this, look at its logs in Dukoi.' })
+        setTimeout(refresh, 2000)
+      }
+      refresh()
+    </script>
+  </body>
+</html>

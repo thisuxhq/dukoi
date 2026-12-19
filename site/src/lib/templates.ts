@@ -45,6 +45,14 @@ export const templates: SiteTemplate[] = [
     ink: 'text-pink',
   },
   {
+    id: 'whatsapp-mcp',
+    name: 'WhatsApp MCP',
+    description: 'Let your AI assistant use your WhatsApp',
+    icon: 'whatsapp',
+    tint: 'bg-mint',
+    ink: 'text-running',
+  },
+  {
     id: 'telegram-bot',
     name: 'Telegram bot',
     description: 'A bot that stays online 24/7',

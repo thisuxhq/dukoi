@@ -1,6 +1,6 @@
 # Templates
 
-This doc describes the eight templates (the folders in `starters/`), how people start from one, and the rules every template follows.
+This doc describes the nine templates (the folders in `starters/`), how people start from one, and the rules every template follows.
 
 **The promise:** every template deploys with **zero edits**, and you change **one file** to make it yours.
 
@@ -19,7 +19,7 @@ A template app deployed from the phone remembers it (`AppInfo.template`); the ne
 
 ---
 
-## The eight templates
+## The nine templates
 
 | Template | What you see when it's live | The file to edit |
 | --- | --- | --- |
@@ -27,6 +27,7 @@ A template app deployed from the phone remembers it (`AppInfo.template`); the ne
 | `notes-api` | A JSON API that lists its routes; notes in SQLite | `server.js` |
 | `file-drop` | An upload page; drop a file, get a link | `server.js` (`MAX_MB`) |
 | `mcp-server` | A JSON page with the command to connect your assistant; tools `save_note` and `list_notes`, behind sign-in | `tools.js` |
+| `whatsapp-mcp` | A page with a code to link WhatsApp, then how to connect your assistant; tools to search, read and send messages, behind sign-in | `tools.js` |
 | `telegram-bot` | A bot that replies to `/start` and echoes messages | `bot.js` |
 | `webhook-inbox` | A page that shows every request to `/hook` as it arrives | `handle.js` |
 | `uptime-watch` | A status page for a few sites, checked every minute, with push alerts | `sites.js` |
@@ -37,6 +38,7 @@ A template app deployed from the phone remembers it (`AppInfo.template`); the ne
 - **`telegram-bot`** needs `TELEGRAM_BOT_TOKEN`. `init` asks for it, and the phone's sheet has a field for it. Either way it's saved on the phone as a setting (`dukoi env set TELEGRAM_BOT_TOKEN=...`), never in the folder. It uses long polling, so it needs no public URL, and its `dukoi.json` turns the health check off. Without a token it stays up and logs what to do; with a bad one, the deploy fails with Telegram's reason.
 - **`file-drop`** keeps files in `DATA_DIR/files` and sends them with `Content-Security-Policy: sandbox`, so uploaded HTML can't run scripts. Cloudflare's free plan stops public uploads at 100 MB. Anyone who can reach the page can upload; the README says to add a check before making it public.
 - **`mcp-server`** is hand-written, about 60 lines, with no MCP SDK: JSON-RPC over HTTP at `/mcp`, with the `initialize` handshake (protocol 2025-11-25 and earlier), which today's assistants use. Assistants sign in with OAuth (`auth.js`, D-127): to approve one, you type the 6-digit code the app writes to its log (`dukoi logs mcp-server`). Assistants only finish signing in over https, so they connect through the app's public URL (`dukoi expose`). On a Wi-Fi address the approval page says so instead of making a code. Don't add `--auth`: Claude.ai can't get past its sign-in page.
+- **`whatsapp-mcp`** links to WhatsApp as a linked device, through [Baileys](https://github.com/WhiskeySockets/Baileys) (pure JavaScript and WebAssembly), and saves messages in `DATA_DIR/messages.db`. The keys that keep it linked are in `DATA_DIR/link.db`. It's `lharries/whatsapp-mcp` rewritten for Node, since that one needs Go and Python. Sign-in is the same `auth.js` as `mcp-server`, so change both together. The page shows the code only over plain http (Wi-Fi), never on a public URL, and never shows messages, names or numbers. Tools say whether they read or send, so assistants can ask before sending. With its packages it's the biggest template by far, which adds to the APK.
 - **`static-site`** has no `package.json`, so Dukoi serves the folder as it is.
 - **`webhook-inbox`** saves any method on `/hook` and `/hook/*` (last 200, bodies cut at 64 KB) and then calls `handle()`, whose return value is the reply. The page polls every two seconds. It shows headers, which can hold secrets, so the README says not to share the URL. It needs `dukoi expose` to receive webhooks from the internet.
 - **`uptime-watch`** checks each site every minute (10 s timeout, status below 400 is up). A site is down after 2 failed checks in a row, worked out from the saved checks so a restart doesn't alert twice. Alerts go to `https://ntfy.sh/<topic>`: the topic is made up on first run and kept in `DATA_DIR`, or set with `NTFY_TOPIC`. Checks are kept for 7 days.

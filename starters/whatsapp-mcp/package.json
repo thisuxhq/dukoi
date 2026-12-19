@@ -1,0 +1,17 @@
+{
+  "name": "whatsapp-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Let your AI assistant read and send your WhatsApp messages. Deploys to a Dukoi phone with no edits.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.1.6",
+    "baileys": "7.2.4",
+    "hono": "4.13.17",
+    "uqr": "0.1.3"
+  }
+}

@@ -270,6 +270,13 @@ This doc is the decision log. It records what we decided, why we decided it, and
 - **Why:** The template used to answer anyone who could reach `/mcp`, so a public URL handed your tools to the internet. Claude.ai's custom connectors can't send a fixed token, so OAuth is the only lock that works for them, and `dukoi expose --auth` (D-125) doesn't fit for the same reason: Claude.ai can't send its token or sign in to its cookie page. The app's log is a channel only the owner can read, so there's still no password anywhere (`docs/security.md`) and the template deploys with zero edits. OAuth 2.1 clients such as Claude Code refuse to fetch tokens over plain http except on localhost, and the phone has no certificate on Wi-Fi, so sign-in can't finish there. Stopping early is clearer than letting the assistant fail after the person has typed the code. We kept sign-in on Wi-Fi rather than leaving the Wi-Fi address open, so anyone on the same network can't call your tools.
 - **Trade-off:** Assistants can't connect on Wi-Fi alone any more. They need the public URL, so their requests go through Cloudflare even when the computer is on the same Wi-Fi as the phone, and connecting takes two steps: `dukoi expose`, then the code. `dukoi inspect` (D-124) shows paired computers the request bodies, which include the code and tokens. The quick tunnel URL changes on restart, which breaks a connector until it's added again; a custom domain doesn't.
 
+### D-128: The `whatsapp-mcp` template uses Baileys, and shows its link code only on Wi-Fi
+- **Status:** Decided
+- **Date:** 2026-12-20
+- **Decision:** The template is `lharries/whatsapp-mcp` rewritten for Node: Baileys (pure JavaScript and WebAssembly) links the phone to WhatsApp as a linked device, `node:sqlite` keeps the messages, and the MCP server and OAuth sign-in are the ones from `mcp-server` (D-127). The QR code shows only on plain-http addresses, never through a public URL, and the page never shows messages, names or numbers. `send_file` takes only https links, checked at every redirect, so an assistant can't be tricked into sending files or pages from the phone itself.
+- **Why:** The original needs Go, a C compiler and Python, and the phone has only Node. It also talks to assistants over stdio on the same computer, which doesn't fit an app on a phone.
+- **Trade-off:** Baileys isn't official. WhatsApp can change its protocol, which needs a new Baileys version, and can block accounts that misuse it. Its packages add about 6 MB to the APK, when the other eight add about 2 MB together. `auth.js` is now in two templates, so a fix has to go in both.
+
 ## Open questions
 
 | Question | Options | Decides |
