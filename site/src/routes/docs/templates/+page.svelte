@@ -29,11 +29,12 @@ Pick a template:
   2  notes-api      A small JSON API with a database
   3  file-drop      Upload a file, get a link to share
   4  mcp-server     A tool your AI assistant can call
-  5  telegram-bot   A bot that replies, always on
-  6  webhook-inbox  See every webhook as it arrives
-  7  uptime-watch   Get a ping when a site goes down
-  8  cron-jobs      Run code on a schedule
-Number (1-8): 2
+  5  whatsapp-mcp   Let your AI assistant use your WhatsApp
+  6  telegram-bot   A bot that replies, always on
+  7  webhook-inbox  See every webhook as it arrives
+  8  uptime-watch   Get a ping when a site goes down
+  9  cron-jobs      Run code on a schedule
+Number (1-9): 2
 ✓ Created notes-api/
 ✓ Installed dependencies
 ✓ Packed notes-api (1.9 MB)

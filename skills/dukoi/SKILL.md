@@ -162,10 +162,13 @@ Each one deploys with no edits. Start from the closest one and change its one fi
 | `notes-api` | A JSON API with SQLite | `server.js` |
 | `file-drop` | Upload a file, get a link | `server.js` |
 | `mcp-server` | Tools an AI assistant can call, over HTTP at `/mcp`, behind OAuth sign-in | `tools.js` |
+| `whatsapp-mcp` | Lets an AI assistant search, read and send the user's WhatsApp messages, at `/mcp`, behind OAuth sign-in | `tools.js` |
 | `telegram-bot` | A bot that replies, with long polling | `bot.js` |
 | `webhook-inbox` | Shows every request to `/hook` as it arrives | `handle.js` |
 | `uptime-watch` | Checks sites every minute and sends push alerts | `sites.js` |
 | `cron-jobs` | Scheduled jobs with their last result | `jobs.js` |
+
+`whatsapp-mcp` needs the user to link WhatsApp first: they open the app's Wi-Fi URL and scan the code with WhatsApp (Settings, Linked devices). You can't do it for them, and the public URL doesn't show the code. After that it signs assistants in like `mcp-server`.
 
 `mcp-server` asks each assistant to sign in, and sign-in needs https. Run `dukoi expose mcp-server` first and connect the assistant to the public URL plus `/mcp`, never to the Wi-Fi address. The approval page wants a 6-digit code that the app writes to its log, so tell the user to run `dukoi logs mcp-server` and type the code themselves.
 

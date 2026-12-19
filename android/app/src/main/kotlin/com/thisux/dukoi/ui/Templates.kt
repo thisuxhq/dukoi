@@ -83,6 +83,7 @@ internal fun look(id: String) = when (id) {
   "notes-api" -> Look("api", Lilac, Violet, listOf("A link that works on your Wi-Fi", "Add, list and delete notes", "Notes saved on this phone"))
   "file-drop" -> Look("folder-01", Peach, Orange, listOf("An upload page on your Wi-Fi", "A link to share each file", "Files saved on this phone"))
   "mcp-server" -> Look("mcp-server", Rose, Pink, listOf("A link your AI assistant can use", "One example tool to call", "Running all day on this phone"))
+  "whatsapp-mcp" -> Look("whatsapp", Mint, Running, listOf("Your chats, ready for your AI assistant", "Link it by scanning a code", "Messages saved on this phone"))
   "telegram-bot" -> Look("telegram", Sky, Blue, listOf("A bot that answers on Telegram", "No public link needed", "Running all day on this phone"))
   "webhook-inbox" -> Look("webhook", Teal, TealInk, listOf("An address to send webhooks to", "Each one shown as it arrives", "Saved on this phone"))
   "uptime-watch" -> Look("activity-03", Butter, Amber, listOf("Your sites checked every minute", "A push when one goes down", "Running all day on this phone"))

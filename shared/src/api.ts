@@ -256,6 +256,13 @@ export const TEMPLATES: TemplateInfo[] = [
     edit: 'tools.js',
   },
   {
+    id: 'whatsapp-mcp',
+    name: 'WhatsApp MCP',
+    description: 'Let your AI assistant use your WhatsApp',
+    secret: null,
+    edit: 'tools.js',
+  },
+  {
     id: 'telegram-bot',
     name: 'Telegram bot',
     description: 'A bot that replies, always on',
