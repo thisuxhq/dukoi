@@ -2,6 +2,7 @@
 import AgentPrompt from '#lib/components/AgentPrompt.svelte'
 import ApkButton from '#lib/components/ApkButton.svelte'
 import CopyCommand from '#lib/components/CopyCommand.svelte'
+import DemoVideo from '#lib/components/DemoVideo.svelte'
 import Icon from '#lib/components/Icon.svelte'
 import WelcomeIllustration from '#lib/components/WelcomeIllustration.svelte'
 import WhatsNewDrawer from '#lib/components/WhatsNewDrawer.svelte'
@@ -138,6 +139,13 @@ const chip = 'grid size-12 place-items-center bg-white/70'
         <ApkButton tone="muted" />
       </div>
     </div>
+  </div>
+</section>
+
+<!-- Video -->
+<section data-md-skip class="px-5 pb-14 lg:px-16 lg:pb-[88px]">
+  <div use:reveal={{ scale: true }}>
+    <DemoVideo />
   </div>
 </section>
 

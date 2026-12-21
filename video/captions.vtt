@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00.300 --> 00:02.300
+That old phone in your drawer?
+
+00:02.400 --> 00:04.900
+It's faster than the server you rent.
+
+00:05.200 --> 00:08.600
+A five-dollar server gives you one core and one gig of memory.
+
+00:08.800 --> 00:12.300
+Your phone has eight cores, six gigs, and it costs nothing.
+
+00:12.700 --> 00:15.000
+Dukoi turns it into a real app server.
+
+00:15.100 --> 00:16.900
+No root. No Termux.
+
+00:17.200 --> 00:18.500
+Install the app.
+
+00:18.600 --> 00:21.500
+Pair your computer, and tap Approve.
+
+00:22.200 --> 00:26.300
+Run dukoi deploy, and you've got a live URL.
+
+00:26.600 --> 00:28.600
+In under two minutes.
+
+00:29.700 --> 00:33.400
+If Android stops your app, Dukoi brings it straight back.
+
+00:33.600 --> 00:37.200
+And if the power cuts out, the battery keeps it running.
+
+00:37.700 --> 00:40.300
+Turn your old phone into a server.
+
+00:40.600 --> 00:42.000
+Dukoi.
