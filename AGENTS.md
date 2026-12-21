@@ -25,6 +25,7 @@ This file is for AI coding agents and people working in this repo. `CLAUDE.md` i
 | `starters/` | Apps that deploy with zero edits |
 | `skills/` | The `dukoi` agent skill: `dukoi skill` installs it, skills.sh lists it (D-117). Update it when a command or an app rule changes |
 | `docs/` | Product and engineering docs |
+| `video/` | The landing page video, made with Remotion, with a Caramel voiceover. See `video/README.md` |
 | `spikes/` | Throwaway experiments. `node-survival` proved Node runs and survives; `cloudflared` proved public URLs work. |
 | `scripts/` | Build helpers (see below) |
 | `build/` | Local build output, ignored by git |

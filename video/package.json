@@ -1,0 +1,27 @@
+{
+  "name": "@dukoi/video",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "The landing page video, made with Remotion",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Dukoi build/dukoi.mp4",
+    "publish": "scripts/publish.sh",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/geist-mono": "^5.2.0",
+    "@fontsource/nunito": "^5.2.0",
+    "@remotion/cli": "4.0.551",
+    "@remotion/fonts": "4.0.551",
+    "@remotion/media": "4.0.551",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "typescript": "^6.0.3"
+  }
+}
