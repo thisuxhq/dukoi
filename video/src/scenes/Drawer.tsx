@@ -14,7 +14,7 @@ export function Drawer() {
         <Rise at={4}>
           <Headline>That old phone in your drawer</Headline>
         </Rise>
-        <Rise at={66}>
+        <Rise at={78}>
           <Headline size={64} style={{ marginTop: 36, color: color.violet, fontWeight: 700 }}>
             is faster than the server you rent
           </Headline>

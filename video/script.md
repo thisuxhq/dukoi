@@ -1,6 +1,6 @@
 # Script
 
-About 45 seconds, read by a calm British female voice.
+About 44 seconds, read by Caramel's female voice.
 
 1. That old phone in your drawer? It's faster than the server you rent.
 2. A five-dollar server gives you one core and one gig of memory. Your phone has eight cores, six gigs, and it costs nothing.
@@ -10,4 +10,4 @@ About 45 seconds, read by a calm British female voice.
 6. If Android stops your app, Dukoi brings it straight back. And if the power cuts out, the battery keeps it running.
 7. Turn your old phone into a server. Dukoi.
 
-Say Dukoi as "doo-koy". The ElevenLabs prompt spells it that way.
+Say Dukoi as "doo-koy". The Caramel input spells it that way.

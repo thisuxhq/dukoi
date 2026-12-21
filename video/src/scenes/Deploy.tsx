@@ -6,7 +6,7 @@ import { color, font } from '../theme.ts'
 export const TYPE_AT = 4
 export const LIVE_AT = 72
 const COMMAND = 'dukoi deploy'
-const HEADLINE_AT = 138
+const HEADLINE_AT = 118
 
 const lines = [
   { text: 'Packing hono-api', at: 40 },

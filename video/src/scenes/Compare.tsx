@@ -4,7 +4,7 @@ import { color } from '../theme.ts'
 
 // "A five-dollar server gives you one core and one gig of memory.
 //  Your phone has eight cores, six gigs, and it costs nothing."
-const PHONE_AT = 108
+const PHONE_AT = 118
 
 function Row({
   label,

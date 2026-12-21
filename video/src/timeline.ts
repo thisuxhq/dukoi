@@ -3,15 +3,15 @@ import { FPS } from './theme.ts'
 // Scene start times in seconds, lined up with the voiceover. Change these when the voiceover changes.
 export const scenes = {
   drawer: 0,
-  compare: 5.0,
-  dukoi: 12.5,
-  pair: 17.0,
-  deploy: 22.0,
+  compare: 5.5,
+  dukoi: 13.7,
+  pair: 18.7,
+  deploy: 23.3,
   alive: 29.5,
-  end: 37.5,
+  end: 37.1,
 } as const
 
-export const DURATION = 46
+export const DURATION = 43.6
 
 export type SceneName = keyof typeof scenes
 

@@ -1,6 +1,6 @@
 # Landing page video
 
-The 45 second intro on dukoi.com, made with [Remotion](https://www.remotion.dev). The voiceover, music and UI sounds come from ElevenLabs and live in `public/audio`.
+The 45 second intro on dukoi.com, made with [Remotion](https://www.remotion.dev). The voiceover comes from Caramel, a local text-to-speech model. The music bed and UI sounds are made in code by `scripts/make-sounds.py`. All audio lives in `public/audio`.
 
 ## Edit it
 
@@ -21,8 +21,8 @@ Put these in `public/audio`. A missing file is skipped, so the video still rende
 
 | File | What it is |
 | --- | --- |
-| `voiceover.mp3` | The narration (ElevenLabs, British female voice) |
-| `music.mp3` | A soft instrumental bed, about 48 seconds |
+| `vo-1.wav` to `vo-7.wav` | The narration, one line per scene (Caramel, `caramel-2-female`) |
+| `music.mp3` | A soft instrumental bed, 100 BPM, faded out at the end |
 | `tap.mp3`, `chime.mp3`, `whoosh.mp3`, `typing.mp3` | UI sounds |
 
 The script is in `script.md`, with the captions the site shows while the video plays muted.
@@ -35,3 +35,5 @@ scripts/publish.sh   # compresses it and copies the video, poster and captions i
 ```
 
 If Remotion can't download its own Chrome, point it at one you have: `REMOTION_BROWSER=/path/to/chrome-headless-shell bun run render`.
+
+Each voiceover line starts 0.3 seconds after its scene. When a line changes length, move the scene starts in `src/timeline.ts` and the captions in `captions.vtt`.

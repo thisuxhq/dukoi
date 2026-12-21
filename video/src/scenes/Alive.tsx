@@ -5,8 +5,8 @@ import { color, font } from '../theme.ts'
 // "If Android stops your app, Dukoi brings it straight back.
 //  And if the power cuts out, the battery keeps it running."
 const STOP_AT = 26
-const BACK_AT = 72
-export const POWER_AT = 122
+const BACK_AT = 78
+export const POWER_AT = 108
 
 function Status({ running, label }: { running: boolean; label: string }) {
   return (
@@ -82,11 +82,11 @@ function Restart() {
 
 function Battery() {
   const frame = useCurrentFrame() - POWER_AT
-  const unplug = interpolate(frame, [20, 34], [0, 1], {
+  const unplug = interpolate(frame, [26, 40], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   })
-  const level = interpolate(frame, [34, 118], [80, 78], {
+  const level = interpolate(frame, [40, 110], [80, 79], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   })

@@ -7,8 +7,8 @@ export const TAP_AT = 100
 
 const steps = [
   { label: 'Install the app', at: 0 },
-  { label: 'Pair your computer', at: 42 },
-  { label: 'Tap Approve', at: 88 },
+  { label: 'Pair your computer', at: 58 },
+  { label: 'Tap Approve', at: 86 },
 ]
 
 function Step({ n, label, at }: { n: number; label: string; at: number }) {

@@ -8,7 +8,7 @@ All notable changes to Dukoi are listed here. The format follows [Keep a Changel
 
 ### Added
 
-- A 45 second intro video on the landing page, under the hero. It plays muted with captions while on screen, and **Play with sound** starts it again with the voiceover. Made with Remotion in `video/`, with the voiceover, music and UI sounds from ElevenLabs.
+- A 45 second intro video on the landing page, under the hero. It plays muted with captions while on screen, and **Play with sound** starts it again with the voiceover. Made with Remotion in `video/`, with a voiceover from Caramel.
 
 ## [0.13.0] - 2026-12-20
 

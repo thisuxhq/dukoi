@@ -47,8 +47,8 @@ export function Dukoi() {
           </Headline>
         </Rise>
         <div style={{ display: 'flex', gap: 24, marginTop: 64 }}>
-          <Pill at={80}>No root</Pill>
-          <Pill at={100}>No Termux</Pill>
+          <Pill at={88}>No root</Pill>
+          <Pill at={106}>No Termux</Pill>
         </div>
       </div>
     </Scene>
